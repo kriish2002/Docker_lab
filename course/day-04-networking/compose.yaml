@@ -1,0 +1,7 @@
+services:
+  web:
+    image: nginx:stable-alpine
+  client:
+    image: alpine:3.22
+    command: ["wget", "-qO-", "http://web"]
+    profiles: ["test"]
