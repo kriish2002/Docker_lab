@@ -1,19 +1,53 @@
-from flask import Flask, render_template_string
+from flask import Flask, render_template_string, jsonify
 import mysql.connector
 import os
 
 app = Flask(__name__)
 
+def database_ready():
+    connection = None
+    cursor = None
+    try:
+        connection = mysql.connector.connect(
+            host="db", user=os.environ["DB_USER"],
+            password=os.environ["DB_PASSWORD"], database=os.environ["DB_NAME"],
+            connection_timeout=3,
+        )
+        cursor = connection.cursor()
+        cursor.execute("SELECT 1")
+        return cursor.fetchone() == (1,)
+    except (mysql.connector.Error, KeyError):
+        return False
+    finally:
+        if cursor is not None:
+            try:
+                cursor.close()
+            except mysql.connector.Error:
+                pass
+        if connection is not None:
+            try:
+                connection.close()
+            except mysql.connector.Error:
+                pass
+
+
+@app.get("/health")
+def health():
+    return jsonify(status="ok"), 200
+
+
+@app.get("/ready")
+def ready():
+    if database_ready():
+        return jsonify(status="ready"), 200
+    return jsonify(status="not_ready"), 503
+
+
 @app.route("/")
 def home():
-    try:
-        db = mysql.connector.connect(
-            host="db", user=os.environ["DB_USER"],
-            password=os.environ["DB_PASSWORD"], database=os.environ["DB_NAME"]
-        )
-        db.close()
+    if database_ready():
         status, color, message, http_status = "CONNECTED", "#22c55e", "Application and MySQL connected successfully.", 200
-    except Exception:
+    else:
         status, color, message, http_status = "DISCONNECTED", "#ef4444", "Database connection failed.", 503
     return render_template_string("""
     <!DOCTYPE html>
