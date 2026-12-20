@@ -1,2 +1,6 @@
 .git
-README.md
+*.md
+smoke-test.sh
+.env
+.env.*
+*.log
