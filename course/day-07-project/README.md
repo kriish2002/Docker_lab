@@ -17,7 +17,7 @@ docker compose down
 ```
 
 ## Troubleshooting
-If tests fail, fix before building. If health fails, inspect logs and port configuration. The sample CI is stored as an example, not an active workflow.
+If tests fail, fix before building. If health fails, inspect logs and port configuration. The active PR workflow runs unit tests, Compose config validation and a local image build. It does not publish or deploy.
 
 ## Practice task
 Create a feature branch, change the API message, run tests, commit and raise a PR. Review before merging.
@@ -25,4 +25,4 @@ Create a feature branch, change the API message, run tests, commit and raise a P
 ## Interview checkpoint
 Explain today's concept, describe the commands you used, and explain how you would diagnose a failed lab.
 
-Registry practice (optional): `docker login`, `docker tag day7-image YOUR_USER/day7:1.0`, `docker push YOUR_USER/day7:1.0`. First build with `docker build -t day7-image .`; replace YOUR_USER with your registry account. Only publish after reviewing content. To enable the sample CI, review and copy ci-example.yml to .github/workflows/docker-course.yml. It does not deploy.
+Registry practice (optional): `docker login`, `docker tag day7-image YOUR_USER/day7:1.0`, `docker push YOUR_USER/day7:1.0`. First build with `docker build -t day7-image .`; replace YOUR_USER with your registry account. Only publish after reviewing content. The sample CI remains in ci-example.yml for reference; the active workflow lives at .github/workflows/docker-course.yml.

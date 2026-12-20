@@ -2,6 +2,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 
 def response(path):
+    path = path.partition("?")[0]
     if path == '/health': return 200, {'status': 'ok'}
     if path == '/': return 200, {'message': 'Docker course complete'}
     return 404, {'error': 'not found'}
