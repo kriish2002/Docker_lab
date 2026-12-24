@@ -1,7 +1,7 @@
 name: Docker course CI
 on:
   pull_request:
-    paths: ['course/day-07-project/**', 'docker-compose-flask-mysql/**', '.github/workflows/docker-course.yml']
+    paths: ['course/day-05-compose/**', 'course/day-07-project/**', 'docker-compose-flask-mysql/**', '.github/workflows/docker-course.yml']
 permissions:
   contents: read
 jobs:
@@ -32,3 +32,17 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -v
+  redis-compose-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: course/day-05-compose
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -v
+      - run: docker compose config
