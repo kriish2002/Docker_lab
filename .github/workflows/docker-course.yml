@@ -19,6 +19,13 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: docker compose config
       - run: docker compose build
+      - name: Start and verify local API
+        run: |
+          docker compose up -d --wait --wait-timeout 60
+          curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8080/health
+      - name: Clean up local Compose containers
+        if: always()
+        run: docker compose down --remove-orphans
   flask-mysql-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 10
