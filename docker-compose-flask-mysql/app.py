@@ -33,14 +33,14 @@ def database_ready():
 
 @app.get("/health")
 def health():
-    return jsonify(status="ok"), 200
+    return jsonify(status="ok"), 200, {"Cache-Control": "no-store"}
 
 
 @app.get("/ready")
 def ready():
     if database_ready():
-        return jsonify(status="ready"), 200
-    return jsonify(status="not_ready"), 503
+        return jsonify(status="ready"), 200, {"Cache-Control": "no-store"}
+    return jsonify(status="not_ready"), 503, {"Cache-Control": "no-store"}
 
 
 @app.route("/")
